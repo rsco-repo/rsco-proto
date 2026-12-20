@@ -19,6 +19,9 @@ pub enum Opcode {
     RequestPasswordReset = 0x010C,
     ConfirmPasswordReset = 0x010D,
     ResendVerifyCode = 0x010E,
+    CliAuthStart = 0x010F,
+    CliAuthApprove = 0x0110,
+    CliAuthPoll = 0x0111,
 
     // Workspaces & Multi-Tenant Granular Sharing
     ListWorkspaces = 0x0201,
@@ -39,12 +42,19 @@ pub enum Opcode {
     RequestApproval = 0x0307,
     DecideApproval = 0x0308,
 
-    // Calendar & Scheduling
+    // Calendar, Scheduling & Booking Links
     ListCalendarEvents = 0x0401,
     CreateCalendarEvent = 0x0402,
     DeleteCalendarEvent = 0x0403,
+    UpdateCalendarEvent = 0x0404,
+    ListBookingLinks = 0x0405,
+    SaveBookingLink = 0x0406,
+    DeleteBookingLink = 0x0407,
+    GetPublicBookingPage = 0x0408,
+    BookAppointment = 0x0409,
+    ListAppointments = 0x040A,
 
-    // Atlassian Suite (Jira + Confluence + Pipelines)
+    // Projects, Issues, Docs & Pipelines
     ListProjects = 0x0501,
     CreateProject = 0x0502,
     ListSprints = 0x0503,
@@ -100,7 +110,7 @@ pub enum Opcode {
     ToggleFingerprintTrust = 0x0806,
     AdminOverview = 0x0807,
 
-    // Multi-Tenant Zoho-Style Mail, SES Outbound, CF Inbound, S3 Storage & Lambda Indexing
+    // Multi-Tenant Business Mail, Relay Outbound, Edge Inbound, Vault & Search Index
     MailBootstrap = 0x0901,
     ListMessages = 0x0902,
     GetMessage = 0x0903,
@@ -142,6 +152,9 @@ impl TryFrom<u16> for Opcode {
             0x010C => RequestPasswordReset,
             0x010D => ConfirmPasswordReset,
             0x010E => ResendVerifyCode,
+            0x010F => CliAuthStart,
+            0x0110 => CliAuthApprove,
+            0x0111 => CliAuthPoll,
             0x0201 => ListWorkspaces,
             0x0202 => CreateWorkspace,
             0x0203 => ListMembers,
@@ -160,6 +173,13 @@ impl TryFrom<u16> for Opcode {
             0x0401 => ListCalendarEvents,
             0x0402 => CreateCalendarEvent,
             0x0403 => DeleteCalendarEvent,
+            0x0404 => UpdateCalendarEvent,
+            0x0405 => ListBookingLinks,
+            0x0406 => SaveBookingLink,
+            0x0407 => DeleteBookingLink,
+            0x0408 => GetPublicBookingPage,
+            0x0409 => BookAppointment,
+            0x040A => ListAppointments,
             0x0501 => ListProjects,
             0x0502 => CreateProject,
             0x0503 => ListSprints,

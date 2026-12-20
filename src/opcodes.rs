@@ -131,6 +131,7 @@ pub enum Opcode {
     SaveAliasOrRule = 0x0917,
     InfraStatus = 0x0918,
     TestAwsPipeline = 0x0919,
+    VerifySandboxRecipient = 0x091A,
 }
 
 impl TryFrom<u16> for Opcode {
@@ -249,6 +250,7 @@ impl TryFrom<u16> for Opcode {
             0x0917 => SaveAliasOrRule,
             0x0918 => InfraStatus,
             0x0919 => TestAwsPipeline,
+            0x091A => VerifySandboxRecipient,
             _ => return Err(()),
         })
     }

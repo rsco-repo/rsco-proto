@@ -1,0 +1,27 @@
+[package]
+name = "rsco-proto"
+version = "0.2.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "RSCO Cloud open-source encrypted binary framing (RBIN1), opcodes, pure-Rust AWS SigV4 signer, and RFC 5322 MIME codec"
+repository = "https://github.com/rsco-repo/rsco-proto"
+
+[dependencies]
+aes-gcm = "0.10"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+hex = "0.4"
+hkdf = "0.12"
+hmac = "0.12"
+mail-parser = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+subtle = "2.6"
+thiserror = "2.0"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }

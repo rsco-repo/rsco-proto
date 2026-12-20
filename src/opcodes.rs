@@ -22,6 +22,7 @@ pub enum Opcode {
     CliAuthStart = 0x010F,
     CliAuthApprove = 0x0110,
     CliAuthPoll = 0x0111,
+    AttestOriginKey = 0x0112,
 
     // Workspaces & Multi-Tenant Granular Sharing
     ListWorkspaces = 0x0201,
@@ -155,6 +156,7 @@ impl TryFrom<u16> for Opcode {
             0x010F => CliAuthStart,
             0x0110 => CliAuthApprove,
             0x0111 => CliAuthPoll,
+            0x0112 => AttestOriginKey,
             0x0201 => ListWorkspaces,
             0x0202 => CreateWorkspace,
             0x0203 => ListMembers,

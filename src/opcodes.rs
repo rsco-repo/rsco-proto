@@ -84,6 +84,9 @@ pub enum Opcode {
     UpsertPage = 0x0608,
     ListAutomations = 0x0609,
     CreateAutomation = 0x060A,
+    UpdateRecord = 0x060B,
+    DeleteRecord = 0x060C,
+    UpdateCollection = 0x060D,
 
     // AI Agent Memory, Tracing, Measurements, Next-Prompt, Guidelines & MCP Tokens
     ListAgentRuns = 0x0701,
@@ -209,6 +212,9 @@ impl TryFrom<u16> for Opcode {
             0x0608 => UpsertPage,
             0x0609 => ListAutomations,
             0x060A => CreateAutomation,
+            0x060B => UpdateRecord,
+            0x060C => DeleteRecord,
+            0x060D => UpdateCollection,
             0x0701 => ListAgentRuns,
             0x0702 => GetRunSpans,
             0x0703 => ListMetrics,
